@@ -1,0 +1,868 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Sep 15, 2025 at 02:05 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP DATABASE IF EXISTS `school_management_db`;
+CREATE DATABASE `school_management_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `school_management_db`;
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `school_management_db`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `grades`
+--
+
+CREATE TABLE `grades` (
+  `id` int(11) NOT NULL,
+  `name_en` varchar(255) NOT NULL,
+  `name_kh` varchar(255) NOT NULL,
+  `education_level` enum('preschool','primary','lower_secondary','upper_secondary','higher_education') NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `grades`
+--
+
+INSERT INTO `grades` (`id`, `name_en`, `name_kh`, `education_level`) VALUES
+(1, 'Kindergarten', 'មត្តេយ្យសិក្សា', 'preschool'),
+(2, 'Grade 1', 'ថ្នាក់ទី ១', 'primary'),
+(3, 'Grade 2', 'ថ្នាក់ទី ២', 'primary'),
+(4, 'Grade 3', 'ថ្នាក់ទី ៣', 'primary'),
+(5, 'Grade 4', 'ថ្នាក់ទី ៤', 'primary'),
+(6, 'Grade 5', 'ថ្នាក់ទី ៥', 'primary'),
+(7, 'Grade 6', 'ថ្នាក់ទី ៦', 'primary'),
+(8, 'Grade 7', 'ថ្នាក់ទី ៧', 'lower_secondary'),
+(9, 'Grade 8', 'ថ្នាក់ទី ៨', 'lower_secondary'),
+(10, 'Grade 9', 'ថ្នាក់ទី ៩', 'lower_secondary'),
+(11, 'Grade 10', 'ថ្នាក់ទី ១០', 'upper_secondary'),
+(12, 'Grade 11', 'ថ្នាក់ទី ១១', 'upper_secondary'),
+(13, 'Grade 12', 'ថ្នាក់ទី ១២', 'upper_secondary'),
+(14, 'Bachelor - Year 1', 'បរិញ្ញាបត្រ - ឆ្នាំទី ១', 'higher_education'),
+(15, 'Bachelor - Year 2', 'បរិញ្ញាបត្រ - ឆ្នាំទី ២', 'higher_education'),
+(16, 'Bachelor - Year 3', 'បរិញ្ញាបត្រ - ឆ្នាំទី ៣', 'higher_education'),
+(17, 'Bachelor - Year 4', 'បរិញ្ញាបត្រ - ឆ្នាំទី ៤', 'higher_education'),
+(18, 'Master - Year 1', 'បរិញ្ញាបត្រជាន់ខ្ពស់ - ឆ្នាំទី ១', 'higher_education'),
+(19, 'Master - Year 2', 'បរិញ្ញាបត្រជាន់ខ្ពស់ - ឆ្នាំទី ២', 'higher_education'),
+(20, 'PhD Candidate', 'បេក្ខជនបណ្ឌិត', 'higher_education');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sections`
+--
+
+CREATE TABLE `sections` (
+  `id` int(11) NOT NULL,
+  `grade_id` int(11) NOT NULL,
+  `section_name_en` varchar(255) NOT NULL,
+  `section_name_kh` varchar(255) NOT NULL,
+  `teacher_name` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `sections`
+--
+
+INSERT INTO `sections` (`id`, `grade_id`, `section_name_en`, `section_name_kh`, `teacher_name`) VALUES
+(1, 1, 'Rose', 'ផ្កាឈូក', 'Neang SreyPich'),
+(2, 1, 'Jasmine', 'ផ្កាម្លិះ', 'Mao Kunthea'),
+(3, 2, 'A', 'ក', 'Lay Sokha'),
+(4, 2, 'B', 'ខ', 'Pech Maly'),
+(5, 3, 'A', 'ក', 'Chan Dara'),
+(6, 3, 'B', 'ខ', 'Sokun Theary'),
+(7, 4, 'A', 'ក', 'Hem Chanmony'),
+(8, 4, 'B', 'ខ', 'Prak Vanny'),
+(9, 5, 'A', 'ក', 'Kim Sothea'),
+(10, 5, 'B', 'ខ', 'Sorn Pisey'),
+(11, 6, 'A', 'ក', 'Chea Rithy'),
+(12, 6, 'B', 'ខ', 'Ouk Sophal'),
+(13, 7, 'A', 'ក', 'Lim Aliza'),
+(14, 7, 'B', 'ខ', 'Vong Piseth'),
+(15, 8, 'A', 'ក', 'Keo Nita'),
+(16, 8, 'B', 'ខ', 'Chan Vibol'),
+(17, 9, 'A', 'ក', 'Sao Sokun'),
+(18, 9, 'B', 'ខ', 'Phan Sreypov'),
+(19, 10, 'A', 'ក', 'Dr. Kong Vuthy'),
+(20, 10, 'B', 'ខ', 'Ms. Chea Linda'),
+(21, 11, 'Science A', 'ក (វិទ្យាសាស្ត្រ)', 'Prof. Sun Samnang'),
+(22, 11, 'Social B', 'ខ (សង្គម)', 'Dr. Touch Visoth'),
+(23, 12, 'Science A', 'ក (វិទ្យាសាស្ត្រ)', 'Prof. Chea Vandeth'),
+(24, 12, 'Social B', 'ខ (សង្គម)', 'Ms. Rin Kimsan'),
+(25, 13, 'Science A', 'ក (វិទ្យាសាស្ត្រ)', 'Assoc. Prof. Ly Sovann'),
+(26, 13, 'Social B', 'ខ (សង្គម)', 'Dr. Oum Ravy'),
+(35, 18, 'Advanced Research', 'វិធីសាស្ត្រស្រាវជ្រាវ', 'Prof. Dr. Hang Chuon'),
+(36, 19, 'Thesis Writing', 'ការសរសេរសារណា', 'Prof. Dr. Hang Chuon'),
+(37, 20, 'Doctoral Research', 'ការស្រាវជ្រាវថ្នាក់បណ្ឌិត', 'Prof. Dr. Hang Chuon'),
+(263, 14, 'Computer Science', 'វិទ្យាសាស្ត្រកុំព្យូទ័រ', 'Prof. Dr. Chea Vandeth'),
+(264, 14, 'Business Administration', 'គ្រប់គ្រងពាណិជ្ជកម្ម', 'Assoc. Prof. Mey Vann'),
+(265, 14, 'Accounting', 'គណនេយ្យ', 'Dr. Aun Pornmoniroth'),
+(266, 14, 'Finance and Banking', 'ហិរញ្ញវត្ថុ និងធនាគារ', 'Dr. Chea Serey'),
+(267, 14, 'Marketing', 'ទីផ្សារ', 'Dr. Sok Siphana'),
+(268, 14, 'International Relations', 'ទំនាក់ទំនងអន្តរជាតិ', 'Dr. Prak Sokhonn'),
+(269, 14, 'Law', 'នីតិសាស្ត្រ', 'Dr. Keut Rith'),
+(270, 14, 'English Literature', 'អក្សរសាស្ត្រអង់គ្លេស', 'Prof. Hang Chuon Naron'),
+(271, 14, 'Civil Engineering', 'វិស្វកម្មសំណង់ស៊ីវិល', 'Dr. Pen Sophal'),
+(272, 14, 'Architecture', 'ស្ថាបត្យកម្ម', 'Dr. Vann Molyvann'),
+(273, 14, 'Tourism and Hospitality Management', 'គ្រប់គ្រងទេសចរណ៍ និងបដិសណ្ឋារកិច្ច', 'Prof. Thong Khon'),
+(274, 14, 'Economics', 'សេដ្ឋកិច្ច', 'Dr. Aun Pornmoniroth'),
+(275, 14, 'Software Engineering', 'វិស្វកម្មកម្មវិធី', 'Prof. Dr. Chea Vandeth'),
+(276, 14, 'Data Science and Artificial Intelligence', 'វិទ្យាសាស្ត្រទិន្នន័យ និងបញ្ញាសិប្បនិម្មិត', 'Dr. Sok Siphana'),
+(277, 14, 'Cybersecurity', 'សន្តិសុខសាយប័រ', 'Assoc. Prof. Ly Sovann'),
+(278, 14, 'Public Administration', 'រដ្ឋបាលសាធារណៈ', 'Dr. Prum Sokha'),
+(279, 14, 'Media and Communication', 'វិទ្យាសាស្ត្រទំនាក់ទំនង និងសារព័ត៌មាន', 'Mr. Khieu Kanharith'),
+(280, 14, 'Psychology', 'ចិត្តវិទ្យា', 'Dr. Oum Ravy'),
+(281, 14, 'Sociology', 'សង្គមវិទ្យា', 'Dr. Phoeurng Sackona'),
+(282, 14, 'Khmer Literature', 'អក្សរសាស្ត្រខ្មែរ', 'Prof. Hang Chuon Naron'),
+(283, 14, 'History', 'ប្រវត្តិវិទ្យា', 'Dr. Phoeurng Sackona'),
+(284, 14, 'Political Science', 'វិទ្យាសាស្ត្រនយោបាយ', 'Dr. Prak Sokhonn'),
+(285, 14, 'Agriculture', 'កសិកម្ម', 'Dr. Veng Sakhon'),
+(286, 14, 'Environmental Science', 'វិទ្យាសាស្ត្របរិស្ថាន', 'Mr. Say Samal'),
+(287, 14, 'Biology', 'ជីវវិទ្យា', 'Prof. Hang Chuon Naron'),
+(288, 14, 'Chemistry', 'គីមីវិទ្យា', 'Dr. Oum Ravy'),
+(289, 14, 'Physics', 'រូបវិទ្យា', 'Assoc. Prof. Ly Sovann'),
+(290, 14, 'Mathematics', 'គណិតវិទ្យា', 'Prof. Hang Chuon Naron'),
+(291, 14, 'Electrical Engineering', 'វិស្វកម្មអគ្គិសនី', 'Mr. Suy Sem'),
+(292, 14, 'Mechanical Engineering', 'វិស្វកម្មមេកានិក', 'Mr. Suy Sem'),
+(293, 14, 'Public Health', 'សុខភាពសាធារណៈ', 'Dr. Mam Bunheng'),
+(294, 14, 'Nursing', 'គិលានុបដ្ឋាក', 'Dr. Mam Bunheng'),
+(295, 14, 'Pharmacy', 'ឱសថសាស្ត្រ', 'Dr. Oum Ravy'),
+(296, 14, 'Education Management', 'គ្រប់គ្រងការអប់រំ', 'Prof. Hang Chuon Naron'),
+(297, 14, 'Early Childhood Education', 'ការអប់រំកុមារតូច', 'Dr. Phoeurng Sackona'),
+(298, 14, 'Fine Arts', 'វិចិត្រសិល្បៈ', 'Mr. Khieu Kanharith'),
+(299, 14, 'Music and Performing Arts', 'តន្ត្រី និងសិល្បៈទស្សនីយភាព', 'Mr. Khieu Kanharith'),
+(300, 14, 'International Business', 'ពាណិជ្ជកម្មអន្តរជាតិ', 'Assoc. Prof. Mey Vann'),
+(301, 14, 'Supply Chain Management', 'គ្រប់គ្រងខ្សែសង្វាក់ផ្គត់ផ្គង់', 'Dr. Sun Chanthol'),
+(302, 14, 'Human Resource Management', 'គ្រប់គ្រងធនធានមនុស្ស', 'Dr. Prum Sokha'),
+(303, 14, 'Japanese Language', 'ភាសាជប៉ុន', 'Mr. Mikami Masahiro'),
+(304, 14, 'Chinese Language', 'ភាសាចិន', 'Mr. Wang Wentian'),
+(305, 14, 'French Language', 'ភាសាបារាំង', 'Mrs. Eva Nguyen Binh'),
+(306, 14, 'Linguistics', 'ភាសាវិទ្យា', 'Prof. Hang Chuon Naron'),
+(307, 14, 'Anthropology', 'នរវិទ្យា', 'Dr. Phoeurng Sackona'),
+(308, 14, 'Geography', 'ភូមិវិទ្យា', 'Mr. Say Samal'),
+(309, 14, 'Geology', 'ភូមិសាស្ត្រ / វិទ្យាសាស្ត្រភូមិ', 'Mr. Suy Sem'),
+(310, 14, 'Food Science and Technology', 'វិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យាម្ហូបអាហារ', 'Dr. Veng Sakhon'),
+(311, 14, 'Information Technology Management', 'គ្រប់គ្រងបច្ចេកវិទ្យាគមនាគមន៍', 'Prof. Dr. Chea Vandeth'),
+(312, 15, 'Computer Science', 'វិទ្យាសាស្ត្រកុំព្យូទ័រ', 'Prof. Dr. Chea Vandeth'),
+(313, 15, 'Business Administration', 'គ្រប់គ្រងពាណិជ្ជកម្ម', 'Assoc. Prof. Mey Vann'),
+(314, 15, 'Accounting', 'គណនេយ្យ', 'Dr. Aun Pornmoniroth'),
+(315, 15, 'Finance and Banking', 'ហិរញ្ញវត្ថុ និងធនាគារ', 'Dr. Chea Serey'),
+(316, 15, 'Marketing', 'ទីផ្សារ', 'Dr. Sok Siphana'),
+(317, 15, 'International Relations', 'ទំនាក់ទំនងអន្តរជាតិ', 'Dr. Prak Sokhonn'),
+(318, 15, 'Law', 'នីតិសាស្ត្រ', 'Dr. Keut Rith'),
+(319, 15, 'English Literature', 'អក្សរសាស្ត្រអង់គ្លេស', 'Prof. Hang Chuon Naron'),
+(320, 15, 'Civil Engineering', 'វិស្វកម្មសំណង់ស៊ីវិល', 'Dr. Pen Sophal'),
+(321, 15, 'Architecture', 'ស្ថាបត្យកម្ម', 'Dr. Vann Molyvann'),
+(322, 15, 'Tourism and Hospitality Management', 'គ្រប់គ្រងទេសចរណ៍ និងបដិសណ្ឋារកិច្ច', 'Prof. Thong Khon'),
+(323, 15, 'Economics', 'សេដ្ឋកិច្ច', 'Dr. Aun Pornmoniroth'),
+(324, 15, 'Software Engineering', 'វិស្វកម្មកម្មវិធី', 'Prof. Dr. Chea Vandeth'),
+(325, 15, 'Data Science and Artificial Intelligence', 'វិទ្យាសាស្ត្រទិន្នន័យ និងបញ្ញាសិប្បនិម្មិត', 'Dr. Sok Siphana'),
+(326, 15, 'Cybersecurity', 'សន្តិសុខសាយប័រ', 'Assoc. Prof. Ly Sovann'),
+(327, 15, 'Public Administration', 'រដ្ឋបាលសាធារណៈ', 'Dr. Prum Sokha'),
+(328, 15, 'Media and Communication', 'វិទ្យាសាស្ត្រទំនាក់ទំនង និងសារព័ត៌មាន', 'Mr. Khieu Kanharith'),
+(329, 15, 'Psychology', 'ចិត្តវិទ្យា', 'Dr. Oum Ravy'),
+(330, 15, 'Sociology', 'សង្គមវិទ្យា', 'Dr. Phoeurng Sackona'),
+(331, 15, 'Khmer Literature', 'អក្សរសាស្ត្រខ្មែរ', 'Prof. Hang Chuon Naron'),
+(332, 15, 'History', 'ប្រវត្តិវិទ្យា', 'Dr. Phoeurng Sackona'),
+(333, 15, 'Political Science', 'វិទ្យាសាស្ត្រនយោបាយ', 'Dr. Prak Sokhonn'),
+(334, 15, 'Agriculture', 'កសិកម្ម', 'Dr. Veng Sakhon'),
+(335, 15, 'Environmental Science', 'វិទ្យាសាស្ត្របរិស្ថាន', 'Mr. Say Samal'),
+(336, 15, 'Biology', 'ជីវវិទ្យា', 'Prof. Hang Chuon Naron'),
+(337, 15, 'Chemistry', 'គីមីវិទ្យា', 'Dr. Oum Ravy'),
+(338, 15, 'Physics', 'រូបវិទ្យា', 'Assoc. Prof. Ly Sovann'),
+(339, 15, 'Mathematics', 'គណិតវិទ្យា', 'Prof. Hang Chuon Naron'),
+(340, 15, 'Electrical Engineering', 'វិស្វកម្មអគ្គិសនី', 'Mr. Suy Sem'),
+(341, 15, 'Mechanical Engineering', 'វិស្វកម្មមេកានិក', 'Mr. Suy Sem'),
+(342, 15, 'Public Health', 'សុខភាពសាធារណៈ', 'Dr. Mam Bunheng'),
+(343, 15, 'Nursing', 'គិលានុបដ្ឋាក', 'Dr. Mam Bunheng'),
+(344, 15, 'Pharmacy', 'ឱសថសាស្ត្រ', 'Dr. Oum Ravy'),
+(345, 15, 'Education Management', 'គ្រប់គ្រងការអប់រំ', 'Prof. Hang Chuon Naron'),
+(346, 15, 'Early Childhood Education', 'ការអប់រំកុមារតូច', 'Dr. Phoeurng Sackona'),
+(347, 15, 'Fine Arts', 'វិចិត្រសិល្បៈ', 'Mr. Khieu Kanharith'),
+(348, 15, 'Music and Performing Arts', 'តន្ត្រី និងសិល្បៈទស្សនីយភាព', 'Mr. Khieu Kanharith'),
+(349, 15, 'International Business', 'ពាណិជ្ជកម្មអន្តរជាតិ', 'Assoc. Prof. Mey Vann'),
+(350, 15, 'Supply Chain Management', 'គ្រប់គ្រងខ្សែសង្វាក់ផ្គត់ផ្គង់', 'Dr. Sun Chanthol'),
+(351, 15, 'Human Resource Management', 'គ្រប់គ្រងធនធានមនុស្ស', 'Dr. Prum Sokha'),
+(352, 15, 'Japanese Language', 'ភាសាជប៉ុន', 'Mr. Mikami Masahiro'),
+(353, 15, 'Chinese Language', 'ភាសាចិន', 'Mr. Wang Wentian'),
+(354, 15, 'French Language', 'ភាសាបារាំង', 'Mrs. Eva Nguyen Binh'),
+(355, 15, 'Linguistics', 'ភាសាវិទ្យា', 'Prof. Hang Chuon Naron'),
+(356, 15, 'Anthropology', 'នរវិទ្យា', 'Dr. Phoeurng Sackona'),
+(357, 15, 'Geography', 'ភូមិវិទ្យា', 'Mr. Say Samal'),
+(358, 15, 'Geology', 'ភូមិសាស្ត្រ / វិទ្យាសាស្ត្រភូមិ', 'Mr. Suy Sem'),
+(359, 15, 'Food Science and Technology', 'វិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យាម្ហូបអាហារ', 'Dr. Veng Sakhon'),
+(360, 15, 'Information Technology Management', 'គ្រប់គ្រងបច្ចេកវិទ្យាគមនាគមន៍', 'Prof. Dr. Chea Vandeth'),
+(375, 16, 'Computer Science', 'វិទ្យាសាស្ត្រកុំព្យូទ័រ', 'Prof. Dr. Chea Vandeth'),
+(376, 16, 'Business Administration', 'គ្រប់គ្រងពាណិជ្ជកម្ម', 'Assoc. Prof. Mey Vann'),
+(377, 16, 'Accounting', 'គណនេយ្យ', 'Dr. Aun Pornmoniroth'),
+(378, 16, 'Finance and Banking', 'ហិរញ្ញវត្ថុ និងធនាគារ', 'Dr. Chea Serey'),
+(379, 16, 'Marketing', 'ទីផ្សារ', 'Dr. Sok Siphana'),
+(380, 16, 'International Relations', 'ទំនាក់ទំនងអន្តរជាតិ', 'Dr. Prak Sokhonn'),
+(381, 16, 'Law', 'នីតិសាស្ត្រ', 'Dr. Keut Rith'),
+(382, 16, 'English Literature', 'អក្សរសាស្ត្រអង់គ្លេស', 'Prof. Hang Chuon Naron'),
+(383, 16, 'Civil Engineering', 'វិស្វកម្មសំណង់ស៊ីវិល', 'Dr. Pen Sophal'),
+(384, 16, 'Architecture', 'ស្ថាបត្យកម្ម', 'Dr. Vann Molyvann'),
+(385, 16, 'Tourism and Hospitality Management', 'គ្រប់គ្រងទេសចរណ៍ និងបដិសណ្ឋារកិច្ច', 'Prof. Thong Khon'),
+(386, 16, 'Economics', 'សេដ្ឋកិច្ច', 'Dr. Aun Pornmoniroth'),
+(387, 16, 'Software Engineering', 'វិស្វកម្មកម្មវិធី', 'Prof. Dr. Chea Vandeth'),
+(388, 16, 'Data Science and Artificial Intelligence', 'វិទ្យាសាស្ត្រទិន្នន័យ និងបញ្ញាសិប្បនិម្មិត', 'Dr. Sok Siphana'),
+(389, 16, 'Cybersecurity', 'សន្តិសុខសាយប័រ', 'Assoc. Prof. Ly Sovann'),
+(390, 16, 'Public Administration', 'រដ្ឋបាលសាធារណៈ', 'Dr. Prum Sokha'),
+(391, 16, 'Media and Communication', 'វិទ្យាសាស្ត្រទំនាក់ទំនង និងសារព័ត៌មាន', 'Mr. Khieu Kanharith'),
+(392, 16, 'Psychology', 'ចិត្តវិទ្យា', 'Dr. Oum Ravy'),
+(393, 16, 'Sociology', 'សង្គមវិទ្យា', 'Dr. Phoeurng Sackona'),
+(394, 16, 'Khmer Literature', 'អក្សរសាស្ត្រខ្មែរ', 'Prof. Hang Chuon Naron'),
+(395, 16, 'History', 'ប្រវត្តិវិទ្យា', 'Dr. Phoeurng Sackona'),
+(396, 16, 'Political Science', 'វិទ្យាសាស្ត្រនយោបាយ', 'Dr. Prak Sokhonn'),
+(397, 16, 'Agriculture', 'កសិកម្ម', 'Dr. Veng Sakhon'),
+(398, 16, 'Environmental Science', 'វិទ្យាសាស្ត្របរិស្ថាន', 'Mr. Say Samal'),
+(399, 16, 'Biology', 'ជីវវិទ្យា', 'Prof. Hang Chuon Naron'),
+(400, 16, 'Chemistry', 'គីមីវិទ្យា', 'Dr. Oum Ravy'),
+(401, 16, 'Physics', 'រូបវិទ្យា', 'Assoc. Prof. Ly Sovann'),
+(402, 16, 'Mathematics', 'គណិតវិទ្យា', 'Prof. Hang Chuon Naron'),
+(403, 16, 'Electrical Engineering', 'វិស្វកម្មអគ្គិសនី', 'Mr. Suy Sem'),
+(404, 16, 'Mechanical Engineering', 'វិស្វកម្មមេកានិក', 'Mr. Suy Sem'),
+(405, 16, 'Public Health', 'សុខភាពសាធារណៈ', 'Dr. Mam Bunheng'),
+(406, 16, 'Nursing', 'គិលានុបដ្ឋាក', 'Dr. Mam Bunheng'),
+(407, 16, 'Pharmacy', 'ឱសថសាស្ត្រ', 'Dr. Oum Ravy'),
+(408, 16, 'Education Management', 'គ្រប់គ្រងការអប់រំ', 'Prof. Hang Chuon Naron'),
+(409, 16, 'Early Childhood Education', 'ការអប់រំកុមារតូច', 'Dr. Phoeurng Sackona'),
+(410, 16, 'Fine Arts', 'វិចិត្រសិល្បៈ', 'Mr. Khieu Kanharith'),
+(411, 16, 'Music and Performing Arts', 'តន្ត្រី និងសិល្បៈទស្សនីយភាព', 'Mr. Khieu Kanharith'),
+(412, 16, 'International Business', 'ពាណិជ្ជកម្មអន្តរជាតិ', 'Assoc. Prof. Mey Vann'),
+(413, 16, 'Supply Chain Management', 'គ្រប់គ្រងខ្សែសង្វាក់ផ្គត់ផ្គង់', 'Dr. Sun Chanthol'),
+(414, 16, 'Human Resource Management', 'គ្រប់គ្រងធនធានមនុស្ស', 'Dr. Prum Sokha'),
+(415, 16, 'Japanese Language', 'ភាសាជប៉ុន', 'Mr. Mikami Masahiro'),
+(416, 16, 'Chinese Language', 'ភាសាចិន', 'Mr. Wang Wentian'),
+(417, 16, 'French Language', 'ភាសាបារាំង', 'Mrs. Eva Nguyen Binh'),
+(418, 16, 'Linguistics', 'ភាសាវិទ្យា', 'Prof. Hang Chuon Naron'),
+(419, 16, 'Anthropology', 'នរវិទ្យា', 'Dr. Phoeurng Sackona'),
+(420, 16, 'Geography', 'ភូមិវិទ្យា', 'Mr. Say Samal'),
+(421, 16, 'Geology', 'ភូមិសាស្ត្រ / វិទ្យាសាស្ត្រភូមិ', 'Mr. Suy Sem'),
+(422, 16, 'Food Science and Technology', 'វិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យាម្ហូបអាហារ', 'Dr. Veng Sakhon'),
+(423, 16, 'Information Technology Management', 'គ្រប់គ្រងបច្ចេកវិទ្យាគមនាគមន៍', 'Prof. Dr. Chea Vandeth'),
+(438, 17, 'Computer Science', 'វិទ្យាសាស្ត្រកុំព្យូទ័រ', 'Prof. Dr. Chea Vandeth'),
+(439, 17, 'Business Administration', 'គ្រប់គ្រងពាណិជ្ជកម្ម', 'Assoc. Prof. Mey Vann'),
+(440, 17, 'Accounting', 'គណនេយ្យ', 'Dr. Aun Pornmoniroth'),
+(441, 17, 'Finance and Banking', 'ហិរញ្ញវត្ថុ និងធនាគារ', 'Dr. Chea Serey'),
+(442, 17, 'Marketing', 'ទីផ្សារ', 'Dr. Sok Siphana'),
+(443, 17, 'International Relations', 'ទំនាក់ទំនងអន្តរជាតិ', 'Dr. Prak Sokhonn'),
+(444, 17, 'Law', 'នីតិសាស្ត្រ', 'Dr. Keut Rith'),
+(445, 17, 'English Literature', 'អក្សរសាស្ត្រអង់គ្លេស', 'Prof. Hang Chuon Naron'),
+(446, 17, 'Civil Engineering', 'វិស្វកម្មសំណង់ស៊ីវិល', 'Dr. Pen Sophal'),
+(447, 17, 'Architecture', 'ស្ថាបត្យកម្ម', 'Dr. Vann Molyvann'),
+(448, 17, 'Tourism and Hospitality Management', 'គ្រប់គ្រងទេសចរណ៍ និងបដិសណ្ឋារកិច្ច', 'Prof. Thong Khon'),
+(449, 17, 'Economics', 'សេដ្ឋកិច្ច', 'Dr. Aun Pornmoniroth'),
+(450, 17, 'Software Engineering', 'វិស្វកម្មកម្មវិធី', 'Prof. Dr. Chea Vandeth'),
+(451, 17, 'Data Science and Artificial Intelligence', 'វិទ្យាសាស្ត្រទិន្នន័យ និងបញ្ញាសិប្បនិម្មិត', 'Dr. Sok Siphana'),
+(452, 17, 'Cybersecurity', 'សន្តិសុខសាយប័រ', 'Assoc. Prof. Ly Sovann'),
+(453, 17, 'Public Administration', 'រដ្ឋបាលសាធារណៈ', 'Dr. Prum Sokha'),
+(454, 17, 'Media and Communication', 'វិទ្យាសាស្ត្រទំនាក់ទំនង និងសារព័ត៌មាន', 'Mr. Khieu Kanharith'),
+(455, 17, 'Psychology', 'ចិត្តវិទ្យា', 'Dr. Oum Ravy'),
+(456, 17, 'Sociology', 'សង្គមវិទ្យា', 'Dr. Phoeurng Sackona'),
+(457, 17, 'Khmer Literature', 'អក្សរសាស្ត្រខ្មែរ', 'Prof. Hang Chuon Naron'),
+(458, 17, 'History', 'ប្រវត្តិវិទ្យា', 'Dr. Phoeurng Sackona'),
+(459, 17, 'Political Science', 'វិទ្យាសាស្ត្រនយោបាយ', 'Dr. Prak Sokhonn'),
+(460, 17, 'Agriculture', 'កសិកម្ម', 'Dr. Veng Sakhon'),
+(461, 17, 'Environmental Science', 'វិទ្យាសាស្ត្របរិស្ថាន', 'Mr. Say Samal'),
+(462, 17, 'Biology', 'ជីវវិទ្យា', 'Prof. Hang Chuon Naron'),
+(463, 17, 'Chemistry', 'គីមីវិទ្យា', 'Dr. Oum Ravy'),
+(464, 17, 'Physics', 'រូបវិទ្យា', 'Assoc. Prof. Ly Sovann'),
+(465, 17, 'Mathematics', 'គណិតវិទ្យា', 'Prof. Hang Chuon Naron'),
+(466, 17, 'Electrical Engineering', 'វិស្វកម្មអគ្គិសនី', 'Mr. Suy Sem'),
+(467, 17, 'Mechanical Engineering', 'វិស្វកម្មមេកានិក', 'Mr. Suy Sem'),
+(468, 17, 'Public Health', 'សុខភាពសាធារណៈ', 'Dr. Mam Bunheng'),
+(469, 17, 'Nursing', 'គិលានុបដ្ឋាក', 'Dr. Mam Bunheng'),
+(470, 17, 'Pharmacy', 'ឱសថសាស្ត្រ', 'Dr. Oum Ravy'),
+(471, 17, 'Education Management', 'គ្រប់គ្រងការអប់រំ', 'Prof. Hang Chuon Naron'),
+(472, 17, 'Early Childhood Education', 'ការអប់រំកុមារតូច', 'Dr. Phoeurng Sackona'),
+(473, 17, 'Fine Arts', 'វិចិត្រសិល្បៈ', 'Mr. Khieu Kanharith'),
+(474, 17, 'Music and Performing Arts', 'តន្ត្រី និងសិល្បៈទស្សនីយភាព', 'Mr. Khieu Kanharith'),
+(475, 17, 'International Business', 'ពាណិជ្ជកម្មអន្តរជាតិ', 'Assoc. Prof. Mey Vann'),
+(476, 17, 'Supply Chain Management', 'គ្រប់គ្រងខ្សែសង្វាក់ផ្គត់ផ្គង់', 'Dr. Sun Chanthol'),
+(477, 17, 'Human Resource Management', 'គ្រប់គ្រងធនធានមនុស្ស', 'Dr. Prum Sokha'),
+(478, 17, 'Japanese Language', 'ភាសាជប៉ុន', 'Mr. Mikami Masahiro'),
+(479, 17, 'Chinese Language', 'ភាសាចិន', 'Mr. Wang Wentian'),
+(480, 17, 'French Language', 'ភាសាបារាំង', 'Mrs. Eva Nguyen Binh'),
+(481, 17, 'Linguistics', 'ភាសាវិទ្យា', 'Prof. Hang Chuon Naron'),
+(482, 17, 'Anthropology', 'នរវិទ្យា', 'Dr. Phoeurng Sackona'),
+(483, 17, 'Geography', 'ភូមិវិទ្យា', 'Mr. Say Samal'),
+(484, 17, 'Geology', 'ភូមិសាស្ត្រ / វិទ្យាសាស្ត្រភូមិ', 'Mr. Suy Sem'),
+(485, 17, 'Food Science and Technology', 'វិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យាម្ហូបអាហារ', 'Dr. Veng Sakhon'),
+(486, 17, 'Information Technology Management', 'គ្រប់គ្រងបច្ចេកវិទ្យាគមនាគមន៍', 'Prof. Dr. Chea Vandeth'),
+(503, 16, 'IT', 'បច្ចេកវិទ្យាព័ត៌មាន', 'Bunleab');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `students`
+--
+
+CREATE TABLE `students` (
+  `id` int(11) NOT NULL,
+  `name_en` varchar(100) NOT NULL,
+  `name_kh` varchar(100) NOT NULL,
+  `gender` enum('Male','Female','Other') NOT NULL,
+  `dob` date NOT NULL,
+  `section_id` int(11) NOT NULL,
+  `photo` varchar(255) DEFAULT 'default.png'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `students`
+--
+
+INSERT INTO `students` (`id`, `name_en`, `name_kh`, `gender`, `dob`, `section_id`, `photo`) VALUES
+(1, 'Sok Vanny', 'សុខ វន្នី', 'Female', '2018-01-10', 3, 'default.png'),
+(2, 'Lim Piseth', 'លីម ពិសិដ្ឋ', 'Male', '2018-01-12', 4, 'default.png'),
+(3, 'Heng Sothea', 'ហេង សុធា', 'Male', '2018-01-15', 3, 'default.png'),
+(4, 'Keo Chanmony', 'កែវ ច័ន្ទមុន្នី', 'Female', '2018-01-18', 4, 'default.png'),
+(5, 'Chan Rithy', 'ចាន់ រិទ្ធី', 'Male', '2018-01-20', 3, 'default.png'),
+(6, 'Kim Sreypich', 'គីម ស្រីពេជ្រ', 'Female', '2018-01-22', 4, 'default.png'),
+(7, 'Vong Veasna', 'វង្ស វាសនា', 'Male', '2018-01-25', 3, 'default.png'),
+(8, 'Sun Kunthea', 'ស៊ុន គន្ធា', 'Female', '2018-01-28', 4, 'default.png'),
+(9, 'Ly Dara', 'លី ដារ៉ា', 'Male', '2018-02-01', 3, 'default.png'),
+(10, 'Pich Maly', 'ពេជ្រ ម៉ាលី', 'Female', '2018-02-03', 4, 'default.png'),
+(11, 'Ouk Sokha', 'អ៊ុក សុខា', 'Male', '2018-02-05', 3, 'default.png'),
+(12, 'Tep Nita', 'ទេព នីតា', 'Female', '2018-02-07', 4, 'default.png'),
+(13, 'Chea Vibol', 'ជា វិបុល', 'Male', '2018-02-09', 3, 'default.png'),
+(14, 'Noun Sreymom', 'នួន ស្រីមុំ', 'Female', '2018-02-11', 4, 'default.png'),
+(15, 'Sarun Panha', 'សារុន បញ្ញា', 'Male', '2018-02-13', 3, 'default.png'),
+(16, 'Makara Davin', 'មករា ដាវីន', 'Female', '2018-02-15', 4, 'default.png'),
+(17, 'Somang Bora', 'សុម៉ាង បូរ៉ា', 'Male', '2018-02-17', 3, 'default.png'),
+(18, 'Chhay Linda', 'ឆាយ លីនដា', 'Female', '2018-02-19', 4, 'default.png'),
+(19, 'Rin Pisal', 'រិន វិសាល', 'Male', '2018-02-21', 3, 'default.png'),
+(20, 'Khen Bopha', 'ខេង បុប្ផា', 'Female', '2018-02-23', 4, 'default.png'),
+(21, 'Seng Rattana', 'សេង រតនា', 'Male', '2018-02-25', 3, 'default.png'),
+(22, 'Try Socheata', 'ត្រៃ សុជាតា', 'Female', '2018-02-27', 4, 'default.png'),
+(23, 'Hor Vuthy', 'ហោ វុទ្ធី', 'Male', '2018-03-01', 3, 'default.png'),
+(24, 'Phok Leakhena', 'ផុក លក្ខិណា', 'Female', '2018-03-03', 4, 'default.png'),
+(25, 'Chum Seyha', 'ជុំ សីហា', 'Male', '2018-03-05', 3, 'default.png'),
+(26, 'Leang Kakada', 'លាង កក្កដា', 'Female', '2018-03-07', 4, 'default.png'),
+(27, 'Touch David', 'ទូច ដេវីដ', 'Male', '2018-03-09', 3, 'default.png'),
+(28, 'Yim Thida', 'យឹម ធីតា', 'Female', '2018-03-11', 4, 'default.png'),
+(29, 'Chorn Pheakdey', 'ចន ភក្តី', 'Male', '2018-03-13', 3, 'default.png'),
+(30, 'Samnang Chanlina', 'សំណាង ច័ន្ទលីណា', 'Female', '2018-03-15', 4, 'default.png'),
+(31, 'Nop Ratanak', 'នพ រតនៈ', 'Male', '2018-03-17', 3, 'default.png'),
+(32, 'Thy Sreyleak', 'ធី ស្រីលក្ខណ៍', 'Female', '2018-03-19', 4, 'default.png'),
+(33, 'Sun Visoth', 'ស៊ុន វិសុទ្ធ', 'Male', '2018-03-21', 3, 'default.png'),
+(34, 'Mey Sotheary', 'ម៉ី សុធារី', 'Female', '2018-03-23', 4, 'default.png'),
+(35, 'Heng Kimheng', 'ហេង គឹមហេង', 'Male', '2018-03-25', 3, 'default.png'),
+(36, 'Kanha Dalin', 'កញ្ញា ដាលីន', 'Female', '2018-03-27', 4, 'default.png'),
+(37, 'Chheang Longdy', 'ឆៀង ឡុងឌី', 'Male', '2018-03-29', 3, 'default.png'),
+(38, 'Eam Sreypov', 'ឯម ស្រីពៅ', 'Female', '2018-03-31', 4, 'default.png'),
+(39, 'Vann Mony', 'វรรณ មុន្នី', 'Male', '2018-04-02', 3, 'default.png'),
+(40, 'Sok Sokunthea', 'សុខ សុគន្ធា', 'Female', '2018-04-04', 4, 'default.png'),
+(41, 'Lim Panharith', 'លីម បញ្ញារិទ្ធ', 'Male', '2018-04-06', 3, 'default.png'),
+(42, 'Heng Monyneath', 'ហេង មុនីនាថ', 'Female', '2018-04-08', 4, 'default.png'),
+(43, 'Keo Vatanak', 'កែវ វឌ្ឍនៈ', 'Male', '2018-04-10', 3, 'default.png'),
+(44, 'Chan Kimhour', 'ចាន់ គឹមហួរ', 'Female', '2018-04-12', 4, 'default.png'),
+(45, 'Kim Sovann', 'គីម សុវណ្ណ', 'Male', '2018-04-14', 3, 'default.png'),
+(46, 'Vong Chhaya', 'វង្ស ឆដា', 'Female', '2018-04-16', 4, 'default.png'),
+(47, 'Sun Sokmean', 'ស៊ុន សុខមាន', 'Male', '2018-04-18', 3, 'default.png'),
+(48, 'Ly Sokun', 'លី សុគន្ធ', 'Female', '2018-04-20', 4, 'default.png'),
+(49, 'Pich Veasna', 'ពេជ្រ វាសនា', 'Male', '2018-04-22', 3, 'default.png'),
+(50, 'Ouk Thida', 'អ៊ុក ធីតា', 'Female', '2018-04-24', 4, 'default.png'),
+(51, 'Sok Vanda', 'សុខ វណ្ដា', 'Male', '2013-05-10', 11, 'default.png'),
+(52, 'Lim Chantha', 'លីម ចន្ថា', 'Female', '2013-05-12', 12, 'default.png'),
+(53, 'Heng Nareth', 'ហេង ន៉ារ៉េត', 'Male', '2013-05-15', 11, 'default.png'),
+(54, 'Keo Soriya', 'កែវ សុរិយា', 'Female', '2013-05-18', 12, 'default.png'),
+(55, 'Chan Thoeun', 'ចាន់ ធឿន', 'Male', '2013-05-20', 11, 'default.png'),
+(56, 'Kim Dane', 'គីម ដាណេ', 'Female', '2013-05-22', 12, 'default.png'),
+(57, 'Vong Kakda', 'វង្ស កក្កដា', 'Male', '2013-05-25', 11, 'default.png'),
+(58, 'Sun Marina', 'ស៊ុន ម៉ារីណា', 'Female', '2013-05-28', 12, 'default.png'),
+(59, 'Ly Sokhom', 'លី សុខុម', 'Male', '2013-06-01', 11, 'default.png'),
+(60, 'Pich Sreynoch', 'ពេជ្រ ស្រីណុច', 'Female', '2013-06-03', 12, 'default.png'),
+(61, 'Sok Pheara', 'សុខ ភារ៉ា', 'Male', '2007-08-11', 25, 'default.png'),
+(62, 'Lim Sophea', 'លីម សុភា', 'Female', '2007-08-14', 26, 'default.png'),
+(63, 'Heng Bunthoeun', 'ហេង ប៊ុនធឿន', 'Male', '2007-08-17', 25, 'default.png'),
+(64, 'Keo Makara', 'កែវ មករា', 'Female', '2007-08-20', 26, 'default.png'),
+(65, 'Chan Visal', 'ចាន់ វិសាល', 'Male', '2007-08-23', 25, 'default.png'),
+(66, 'Kim Vanary', 'គីម វណ្ណារី', 'Female', '2007-08-26', 26, 'default.png'),
+(67, 'Vong Samnang', 'វង្ស សំណាង', 'Male', '2007-08-29', 25, 'default.png'),
+(68, 'Sun Tola', 'ស៊ុន តុលា', 'Female', '2007-09-01', 26, 'default.png'),
+(69, 'Ly Chanthou', 'លី ចន្ធូ', 'Male', '2007-09-04', 25, 'default.png'),
+(70, 'Pich Sideth', 'ពេជ្រ ស៊ីដេត', 'Female', '2007-09-07', 26, 'default.png'),
+(82, 'Lim Sreypov', 'លីម ស្រីពៅ', 'Female', '2020-10-09', 2, 'default.png'),
+(83, 'Heng Visal', 'ហេង វិសាល', 'Male', '2020-03-15', 1, 'default.png'),
+(84, 'Keo Kunthea', 'កែវ គន្ធា', 'Female', '2020-08-28', 2, 'default.png'),
+(85, 'Chan Seyha', 'ចាន់ សីហា', 'Male', '2020-05-04', 1, 'default.png'),
+(86, 'Kim Malis', 'គីម ម៉ាលីស', 'Female', '2020-12-11', 2, 'default.png'),
+(87, 'Vong Bora', 'វង្ស បូរ៉ា', 'Male', '2020-02-18', 1, 'default.png'),
+(88, 'Sun Nita', 'ស៊ុន នីតា', 'Female', '2020-07-25', 2, 'default.png'),
+(89, 'Ly Rithy', 'លី រិទ្ធី', 'Male', '2020-06-09', 1, 'default.png'),
+(90, 'Pich Socheata', 'ពេជ្រ សុជាតា', 'Female', '2020-11-17', 2, 'default.png'),
+(91, 'Ouk Panha', 'អ៊ុក បញ្ញា', 'Male', '2020-01-29', 1, 'default.png'),
+(92, 'Tep Davin', 'ទេព ដាវីន', 'Female', '2020-09-05', 2, 'default.png'),
+(93, 'Chea Veasna', 'ជា វាសនា', 'Male', '2020-04-12', 1, 'default.png'),
+(94, 'Noun Linda', 'នួន លីនដਾ', 'Female', '2020-10-21', 2, 'default.png'),
+(95, 'Sarun Dara', 'សារុន ដារ៉ា', 'Male', '2020-03-27', 1, 'default.png'),
+(96, 'Makara Bopha', 'មករា បុប្ផា', 'Female', '2020-08-08', 2, 'default.png'),
+(97, 'Somang Sokun', 'សុម៉ាង សុគន្ធ', 'Male', '2020-06-22', 1, 'default.png'),
+(98, 'Chhay Leakhena', 'ឆាយ លក្ខិណា', 'Female', '2020-12-29', 2, 'default.png'),
+(99, 'Rin Piseth', 'រិន ពិសិដ្ឋ', 'Male', '2020-02-05', 1, 'default.png'),
+(100, 'Khen Sreymom', 'ខេង ស្រីមុំ', 'Female', '2020-07-14', 2, 'default.png'),
+(101, 'Sorn Kakada', 'សន កក្កដា', 'Male', '2012-07-19', 15, 'default.png'),
+(102, 'Ouk Panha', 'អ៊ុក បញ្ញា', 'Female', '2012-04-28', 16, 'default.png'),
+(103, 'Prak Vanny', 'ប្រាក់ វណ្ណនី', 'Male', '2012-10-09', 15, 'default.png'),
+(104, 'Kim Sothea', 'គីម សុធា', 'Female', '2012-01-25', 16, 'default.png'),
+(105, 'Sorn Pisey', 'សន ពិសី', 'Male', '2012-08-11', 15, 'default.png'),
+(106, 'Chea Rithy', 'ជា រិទ្ធី', 'Female', '2012-05-20', 16, 'default.png'),
+(107, 'Ouk Sophal', 'អ៊ុក សុផល', 'Male', '2012-03-03', 15, 'default.png'),
+(108, 'Lim Aliza', 'លីម អាលីហ្សា', 'Female', '2012-06-15', 16, 'default.png'),
+(109, 'Vong Piseth', 'វង្ស ពិសិដ្ឋ', 'Male', '2012-04-05', 15, 'default.png'),
+(110, 'Keo Nita', 'កែវ នីតា', 'Female', '2012-09-18', 16, 'default.png'),
+(111, 'Chan Vibol', 'ចាន់ វិបុល', 'Male', '2012-02-22', 15, 'default.png'),
+(112, 'Sao Sokun', 'សៅ សុគន្ធ', 'Female', '2012-11-27', 16, 'default.png'),
+(113, 'Phan Sreypov', 'ផាន់ ស្រីពៅ', 'Male', '2012-01-01', 15, 'default.png'),
+(114, 'Kong Vuthy', 'គង់ វុទ្ធី', 'Female', '2012-07-07', 16, 'default.png'),
+(115, 'Chea Linda', 'ជា លីនដា', 'Male', '2012-10-12', 15, 'default.png'),
+(116, 'Meng Hour', 'ម៉េង ហួរ', 'Female', '2012-03-01', 16, 'default.png'),
+(117, 'Lay Sokha', 'ឡាយ សុខា', 'Male', '2012-08-24', 15, 'default.png'),
+(118, 'Pech Maly', 'ពេជ្រ ម៉ាលី', 'Female', '2012-05-16', 16, 'default.png'),
+(119, 'Chan Dara', 'ចាន់ ដារ៉ា', 'Male', '2012-04-10', 15, 'default.png'),
+(120, 'Sokun Theary', 'សុគន្ធ ធារី', 'Female', '2012-01-15', 16, 'default.png'),
+(121, 'Hem Chanmony', 'ហែម ច័ន្ទមុន្នី', 'Male', '2011-09-20', 17, 'default.png'),
+(122, 'Neang SreyPich', 'នាង ស្រីពេជ្រ', 'Female', '2011-12-05', 18, 'default.png'),
+(123, 'Mao Kunthea', 'ម៉ៅ គន្ធា', 'Male', '2011-06-08', 17, 'default.png'),
+(124, 'Seng Gechly', 'សេង ហ្គេចលី', 'Female', '2011-02-17', 18, 'default.png'),
+(125, 'Try Dara', 'ត្រៃ ដារ៉ា', 'Male', '2011-08-29', 17, 'default.png'),
+(126, 'Hor Kimheng', 'ហោ គឹមហេង', 'Female', '2011-11-03', 18, 'default.png'),
+(127, 'Phok Thida', 'ផុក ធីតា', 'Male', '2011-04-14', 17, 'default.png'),
+(128, 'Chum Visal', 'ជុំ វិសាល', 'Female', '2011-07-21', 18, 'default.png'),
+(129, 'Leang Sokleng', 'លាង សុខឡេង', 'Male', '2011-02-09', 17, 'default.png'),
+(130, 'Touch Sreynich', 'ទូច ស្រីនិច', 'Female', '2011-10-18', 18, 'default.png'),
+(131, 'Yim Panharith', 'យឹម បញ្ញារិទ្ធ', 'Male', '2011-09-09', 17, 'default.png'),
+(132, 'Chorn Sovanna', 'ចន សុវណ្ណា', 'Female', '2011-05-25', 18, 'default.png'),
+(133, 'Samnang Vatanak', 'សំណាង វឌ្ឍនៈ', 'Male', '2011-12-30', 17, 'default.png'),
+(134, 'Nop Chanlina', 'នพ ច័ន្ទលីណា', 'Female', '2011-03-13', 18, 'default.png'),
+(135, 'Thy Sokmean', 'ធី សុខមាន', 'Male', '2011-11-30', 17, 'default.png'),
+(136, 'Ly Dalin', 'លី ដាលីន', 'Female', '2011-02-14', 18, 'default.png'),
+(137, 'Sun David', 'ស៊ុន ដេវីដ', 'Male', '2011-07-19', 17, 'default.png'),
+(138, 'Mey Sotheary', 'ម៉ី សុធារី', 'Female', '2011-04-28', 18, 'default.png'),
+(139, 'Heng Longdy', 'ហេង ឡុងឌី', 'Male', '2010-10-09', 19, 'default.png'),
+(140, 'Kanha Sreypov', 'កញ្ញា ស្រីពៅ', 'Female', '2010-01-25', 20, 'default.png'),
+(141, 'Chheang Mengkheang', 'ឆៀង ម៉េងឃាង', 'Male', '2010-08-11', 19, 'default.png'),
+(142, 'Eam Sokunthea', 'ឯម សុគន្ធា', 'Female', '2010-05-20', 20, 'default.png'),
+(143, 'Vann Monyneath', 'វรรณ មុនីនាថ', 'Male', '2010-03-03', 19, 'default.png'),
+(144, 'Sok Ratana', 'សុខ រតនា', 'Female', '2010-06-15', 20, 'default.png'),
+(145, 'Kim Hour', 'គឹម ហួរ', 'Male', '2010-04-05', 19, 'default.png'),
+(146, 'Phon Seyha', 'ផុន សីហា', 'Female', '2010-09-18', 20, 'default.png'),
+(147, 'Thorn Chhaya', 'ថន ឆដា', 'Male', '2010-02-22', 19, 'default.png'),
+(148, 'Noun Veasna', 'នួន វាសនា', 'Female', '2010-11-27', 20, 'default.png'),
+(149, 'Sorn Kakada', 'សន កក្កដា', 'Male', '2010-01-01', 19, 'default.png'),
+(150, 'Ly Sreymom', 'លី ស្រីមុំ', 'Female', '2010-07-07', 20, 'default.png'),
+(151, 'Ouk Panha', 'អ៊ុក បញ្ញា', 'Male', '2010-10-12', 19, 'default.png'),
+(152, 'Tep Bopha', 'ទេព បុប្ផា', 'Female', '2010-03-01', 20, 'default.png'),
+(153, 'Sarun Rithy', 'សារុន រិទ្ធី', 'Male', '2010-08-24', 19, 'default.png'),
+(154, 'Makara Socheat', 'មករា សុជាតិ', 'Female', '2010-05-16', 20, 'default.png'),
+(155, 'Sokun Dara', 'សុគន្ធ ដារ៉ា', 'Male', '2017-03-10', 5, 'default.png'),
+(156, 'Chan Sreymey', 'ចាន់ ស្រីម៉ី', 'Female', '2017-05-15', 6, 'default.png'),
+(157, 'Pich Vibol', 'ពេជ្រ វិបុល', 'Male', '2017-02-20', 5, 'default.png'),
+(158, 'Neth Leakhena', 'ណេត លក្ខិណា', 'Female', '2017-08-01', 6, 'default.png'),
+(159, 'Korn Panha', 'កន បញ្ញា', 'Male', '2017-04-12', 5, 'default.png'),
+(160, 'Soeun Davin', 'សឿន ដាវីន', 'Female', '2017-09-22', 6, 'default.png'),
+(161, 'Tith Ratanak', 'ទិត្យ រតនៈ', 'Male', '2017-01-25', 5, 'default.png'),
+(162, 'Morn Socheata', 'មន សុជាតា', 'Female', '2017-11-18', 6, 'default.png'),
+(163, 'Yin Veasna', 'យិន វាសនា', 'Male', '2017-06-05', 5, 'default.png'),
+(164, 'Phat Bopha', 'ផាត បុប្ផា', 'Female', '2017-12-10', 6, 'default.png'),
+(165, 'Chhay Rithy', 'ឆាយ រិទ្ធី', 'Male', '2016-02-14', 7, 'default.png'),
+(166, 'Heng Sreynoch', 'ហេង ស្រីណុច', 'Female', '2016-04-25', 8, 'default.png'),
+(167, 'Seng Piseth', 'សេង ពិសិដ្ឋ', 'Male', '2016-01-18', 7, 'default.png'),
+(168, 'Tann Kakada', 'តាន់ កក្កដា', 'Female', '2016-07-30', 8, 'default.png'),
+(169, 'Chun David', 'ជុន ដេវីដ', 'Male', '2016-03-22', 7, 'default.png'),
+(170, 'Mao Chanlina', 'ម៉ៅ ច័ន្ទលីណា', 'Female', '2016-09-05', 8, 'default.png'),
+(171, 'Kuy Sokun', 'គុយ សុគន្ធ', 'Male', '2016-05-11', 7, 'default.png'),
+(172, 'Pen Thida', 'ប៉ែន ធីតា', 'Female', '2016-11-20', 8, 'default.png'),
+(173, 'Lor Seyha', 'ឡរ សីហា', 'Male', '2016-06-19', 7, 'default.png'),
+(174, 'Nhek Sreymom', 'ញ៉ឹក ស្រីមុំ', 'Female', '2016-12-28', 8, 'default.png'),
+(175, 'Rin Visal', 'រិន វិសាល', 'Male', '2015-01-20', 9, 'default.png'),
+(176, 'Phok Sreyleak', 'ផុក ស្រីលក្ខណ៍', 'Female', '2015-03-15', 10, 'default.png'),
+(177, 'Yim Pheakdey', 'យឹម ភក្តី', 'Male', '2015-02-18', 9, 'default.png'),
+(178, 'Sun Sotheary', 'ស៊ុន សុធារី', 'Female', '2015-05-22', 10, 'default.png'),
+(179, 'Vann Bora', 'វรรณ បូរ៉ា', 'Male', '2015-04-10', 9, 'default.png'),
+(180, 'Lim Dalin', 'លីម ដាលីន', 'Female', '2015-08-14', 10, 'default.png'),
+(181, 'Khen Ratanak', 'ខេង រតនៈ', 'Male', '2015-06-01', 9, 'default.png'),
+(182, 'Try Sreypov', 'ត្រៃ ស្រីពៅ', 'Female', '2015-10-11', 10, 'default.png'),
+(183, 'Hor Veasna', 'ហោ វាសនា', 'Male', '2015-07-25', 9, 'default.png'),
+(184, 'Leang Sokunthea', 'លាង សុគន្ធា', 'Female', '2015-12-05', 10, 'default.png'),
+(185, 'Touch Vuthy', 'ទូច វុទ្ធី', 'Male', '2014-02-11', 11, 'default.png'),
+(186, 'Samnang Monyneath', 'សំណាង មុនីនាថ', 'Female', '2014-04-19', 12, 'default.png'),
+(187, 'Chorn Kimhour', 'ចន គឹមហួរ', 'Male', '2014-01-29', 11, 'default.png'),
+(188, 'Nop Chhaya', 'នพ ឆដា', 'Female', '2014-06-23', 12, 'default.png'),
+(189, 'Thy Panharith', 'ធី បញ្ញារិទ្ធ', 'Male', '2014-03-08', 11, 'default.png'),
+(190, 'Mey Sovanna', 'ម៉ី សុវណ្ណា', 'Female', '2014-08-17', 12, 'default.png'),
+(191, 'Kanha Vatanak', 'កញ្ញា វឌ្ឍនៈ', 'Male', '2014-05-14', 11, 'default.png'),
+(192, 'Chheang Chanlina', 'ឆៀង ច័ន្ទលីណា', 'Female', '2014-10-27', 12, 'default.png'),
+(193, 'Eam Sokmean', 'ឯម សុខមាន', 'Male', '2014-07-02', 11, 'default.png'),
+(194, 'Sok Dalin', 'សុខ ដាលីន', 'Female', '2014-12-15', 12, 'default.png'),
+(195, 'Vong Kakda', 'វង្ស កក្កដា', 'Male', '2013-05-25', 13, 'default.png'),
+(196, 'Sun Marina', 'ស៊ុន ម៉ារីណា', 'Female', '2013-05-28', 14, 'default.png'),
+(197, 'Ly Sokhom', 'លី សុខុម', 'Male', '2013-06-01', 13, 'default.png'),
+(198, 'Pich Sreynoch', 'ពេជ្រ ស្រីណុច', 'Female', '2013-06-03', 14, 'default.png'),
+(199, 'Ouk Sovann', 'អ៊ុក សុវណ្ណ', 'Male', '2013-07-10', 13, 'default.png'),
+(200, 'Tep Chantha', 'ទេព ចន្ថា', 'Female', '2013-07-15', 14, 'default.png'),
+(201, 'Chea Bunthoeun', 'ជា ប៊ុនធឿន', 'Male', '2013-08-20', 13, 'default.png'),
+(202, 'Noun Dane', 'នួន ដាណេ', 'Female', '2013-08-25', 14, 'default.png'),
+(203, 'Sarun Samnang', 'សារុន សំណាង', 'Male', '2013-09-11', 13, 'default.png'),
+(204, 'Makara Vanary', 'មករា វណ្ណារី', 'Female', '2013-09-18', 14, 'default.png'),
+(205, 'Somang Piseth', 'សុម៉ាង ពិសិដ្ឋ', 'Male', '2009-01-15', 21, 'default.png'),
+(206, 'Chhay Sreyneth', 'ឆាយ ស្រីណេត', 'Female', '2009-02-20', 22, 'default.png'),
+(207, 'Rin Channary', 'រិន ច័ន្ទណារី', 'Female', '2009-03-12', 21, 'default.png'),
+(208, 'Khen Pheakdey', 'ខेन ភក្តី', 'Male', '2009-04-05', 22, 'default.png'),
+(209, 'Seng Gechly', 'សេង ហ្គេចលី', 'Female', '2009-05-18', 21, 'default.png'),
+(210, 'Try Dara', 'ត្រៃ ដារ៉ា', 'Male', '2009-06-22', 22, 'default.png'),
+(211, 'Hor Kimheng', 'ហោ គឹមហេង', 'Male', '2009-07-01', 21, 'default.png'),
+(212, 'Phok Thida', 'ផុក ធីតា', 'Female', '2009-08-14', 22, 'default.png'),
+(213, 'Chum Visal', 'ជុំ វិសាល', 'Male', '2009-09-09', 21, 'default.png'),
+(214, 'Leang Sokleng', 'លាង សុខឡេង', 'Female', '2009-10-25', 22, 'default.png'),
+(215, 'Touch Sreynich', 'ទូច ស្រីនិច', 'Female', '2008-01-28', 23, 'default.png'),
+(216, 'Yim Panharith', 'យឹម បញ្ញារិទ្ធ', 'Male', '2008-02-15', 24, 'default.png'),
+(217, 'Chorn Sovanna', 'ចន សុវណ្ណា', 'Female', '2008-03-19', 23, 'default.png'),
+(218, 'Samnang Vatanak', 'សំណាង វឌ្ឍនៈ', 'Male', '2008-04-22', 24, 'default.png'),
+(219, 'Nop Chanlina', 'នព ច័ន្ទលីណា', 'Female', '2008-05-08', 23, 'default.png'),
+(220, 'Thy Sokmean', 'ធី សុខមាន', 'Male', '2008-06-11', 24, 'default.png'),
+(221, 'Ly Dalin', 'លី ដាលីន', 'Female', '2008-07-14', 23, 'default.png'),
+(222, 'Sun David', 'ស៊ុន ដេវីដ', 'Male', '2008-08-29', 24, 'default.png'),
+(223, 'Mey Sotheary', 'ម៉ី សុធារី', 'Female', '2008-09-03', 23, 'default.png'),
+(224, 'Heng Longdy', 'ហេង ឡុងឌី', 'Male', '2008-10-18', 24, 'default.png'),
+(255, 'Leng Socheata', 'ឡេង សុជាតា', 'Female', '2001-10-30', 35, 'default.png'),
+(256, 'Sam Ratanak', 'សំ រតនៈ', 'Male', '2000-12-01', 35, 'default.png'),
+(257, 'Chhay Kimhour', 'ឆាយ គឹមហួរ', 'Female', '2001-07-14', 35, 'default.png'),
+(258, 'Dr. Candidate Vannda', 'បេក្ខជនបណ្ឌិត វណ្ណដា', 'Male', '2000-04-22', 35, 'default.png'),
+(259, 'Prak Visoth', 'ប្រាក់ វិសុទ្ធ', 'Male', '2001-08-15', 35, 'default.png'),
+(260, 'Neang Chanmony', 'នាង ច័ន្ទមុន្នី', 'Female', '2000-11-05', 35, 'default.png'),
+(261, 'Chea Vandeth', 'ជា វ៉ាន់ដេត', 'Male', '2000-01-10', 36, 'default.png'),
+(262, 'Rin Kimsan', 'រិន គឹមសាន', 'Female', '1999-05-20', 36, 'default.png'),
+(263, 'Ly Sovann', 'លី សុវណ្ណ', 'Male', '2000-09-01', 36, 'default.png'),
+(264, 'Oum Ravy', 'អ៊ុំ រ៉ាវី', 'Female', '1999-12-25', 36, 'default.png'),
+(265, 'Sun Samnang', 'ស៊ុន សំណាង', 'Male', '2000-03-12', 36, 'default.png'),
+(266, 'Touch Visoth', 'ទូច វិសុទ្ធ', 'Female', '1999-07-28', 36, 'default.png'),
+(267, 'Prof. Dr. Candidate Hang Chuon', 'បេក្ខជនបណ្ឌិត ហង់ ជួន', 'Male', '1997-02-18', 37, 'default.png'),
+(268, 'Dr. Candidate Mey Sotheary', 'បេក្ខជនបណ្ឌិត ម៉ី សុធារី', 'Female', '1996-08-22', 37, 'default.png'),
+(269, 'Dr. Candidate Kong Vuthy', 'បេក្ខជនបណ្ឌិត គង់ វុទ្ធី', 'Male', '1997-11-01', 37, 'default.png'),
+(270, 'Dr. Candidate Chea Linda', 'បេក្ខជនបណ្ឌិត ជា លីនដា', 'Female', '1996-04-16', 37, 'default.png'),
+(301, 'Somang Piseth', 'សុម៉ាង ពិសិដ្ឋ', 'Male', '2009-01-15', 21, 'default.png'),
+(302, 'Chhay Sreyneth', 'ឆាយ ស្រីណេត', 'Female', '2009-02-20', 22, 'default.png'),
+(303, 'Rin Channary', 'រិន ច័ន្ទណារី', 'Female', '2009-03-12', 21, 'default.png'),
+(304, 'Khen Pheakdey', 'ខेन ភក្តី', 'Male', '2009-04-05', 22, 'default.png'),
+(305, 'Seng Gechly', 'សេង ហ្គេចលី', 'Female', '2009-05-18', 21, 'default.png'),
+(306, 'Try Dara', 'ត្រៃ ដារ៉ា', 'Male', '2009-06-22', 22, 'default.png'),
+(307, 'Hor Kimheng', 'ហោ គឹមហេង', 'Male', '2009-07-01', 21, 'default.png'),
+(308, 'Phok Thida', 'ផុក ធីតា', 'Female', '2009-08-14', 22, 'default.png'),
+(309, 'Chum Visal', 'ជុំ វិសាល', 'Male', '2009-09-09', 21, 'default.png'),
+(310, 'Leang Sokleng', 'លាង សុខឡេង', 'Female', '2009-10-25', 22, 'default.png'),
+(311, 'Touch Sreynich', 'ទូច ស្រីនិច', 'Female', '2008-01-28', 23, 'default.png'),
+(312, 'Yim Panharith', 'យឹម បញ្ញារិទ្ធ', 'Male', '2008-02-15', 24, 'default.png'),
+(313, 'Chorn Sovanna', 'ចន សុវណ្ណា', 'Female', '2008-03-19', 23, 'default.png'),
+(314, 'Samnang Vatanak', 'សំណាង វឌ្ឍនៈ', 'Male', '2008-04-22', 24, 'default.png'),
+(315, 'Nop Chanlina', 'នพ ច័ន្ទលីណា', 'Female', '2008-05-08', 23, 'default.png'),
+(316, 'Thy Sokmean', 'ធី សុខមាន', 'Male', '2008-06-11', 24, 'default.png'),
+(317, 'Ly Dalin', 'លី ដាលីន', 'Female', '2008-07-14', 23, 'default.png'),
+(318, 'Sun David', 'ស៊ុន ដេវីដ', 'Male', '2008-08-29', 24, 'default.png'),
+(319, 'Mey Sotheary', 'ម៉ី សុធារី', 'Female', '2008-09-03', 23, 'default.png'),
+(320, 'Heng Longdy', 'ហេង ឡុងឌី', 'Male', '2008-10-18', 24, 'default.png'),
+(321, 'Somang Piseth', 'សុម៉ាង ពិសិដ្ឋ', 'Male', '2009-01-15', 21, 'default.png'),
+(322, 'Chhay Sreyneth', 'ឆាយ ស្រីណេត', 'Female', '2009-02-20', 22, 'default.png'),
+(323, 'Rin Channary', 'រិន ច័ន្ទណារី', 'Female', '2009-03-12', 21, 'default.png'),
+(324, 'Khen Pheakdey', 'ខेन ភក្តី', 'Male', '2009-04-05', 22, 'default.png'),
+(325, 'Seng Gechly', 'សេង ហ្គេចលី', 'Female', '2009-05-18', 21, 'default.png'),
+(326, 'Try Dara', 'ត្រៃ ដារ៉ា', 'Male', '2009-06-22', 22, 'default.png'),
+(327, 'Hor Kimheng', 'ហោ គឹមហេង', 'Male', '2009-07-01', 21, 'default.png'),
+(328, 'Phok Thida', 'ផុក ធីតា', 'Female', '2009-08-14', 22, 'default.png'),
+(329, 'Chum Visal', 'ជុំ វិសាល', 'Male', '2009-09-09', 21, 'default.png'),
+(330, 'Leang Sokleng', 'លាង សុខឡេង', 'Female', '2009-10-25', 22, 'default.png'),
+(331, 'Touch Sreynich', 'ទូច ស្រីនិច', 'Female', '2008-01-28', 23, 'default.png'),
+(332, 'Yim Panharith', 'យឹម បញ្ញារិទ្ធ', 'Male', '2008-02-15', 24, 'default.png'),
+(333, 'Chorn Sovanna', 'ចន សុវណ្ណា', 'Female', '2008-03-19', 23, 'default.png'),
+(334, 'Samnang Vatanak', 'សំណាង វឌ្ឍនៈ', 'Male', '2008-04-22', 24, 'default.png'),
+(335, 'Nop Chanlina', 'នพ ច័ន្ទលីណា', 'Female', '2008-05-08', 23, 'default.png'),
+(336, 'Thy Sokmean', 'ធី សុខមាន', 'Male', '2008-06-11', 24, 'default.png'),
+(337, 'Ly Dalin', 'លី ដាលីន', 'Female', '2008-07-14', 23, 'default.png'),
+(338, 'Sun David', 'ស៊ុន ដេវីដ', 'Male', '2008-08-29', 24, 'default.png'),
+(339, 'Mey Sotheary', 'ម៉ី សុធារី', 'Female', '2008-09-03', 23, 'default.png'),
+(340, 'Heng Longdy', 'ហេង ឡុងឌី', 'Male', '2008-10-18', 24, 'default.png'),
+(341, 'Pich Dara', 'ពេជ្រ ដារ៉ា', 'Male', '2006-01-25', 263, 'default.png'),
+(342, 'Tep Sreypov', 'ទេព ស្រីពៅ', 'Female', '2006-02-14', 264, 'default.png'),
+(343, 'Chea Rithy', 'ជា រិទ្ធី', 'Male', '2006-03-01', 265, 'default.png'),
+(344, 'Noun Kunthea', 'នួន គន្ធា', 'Female', '2006-03-15', 266, 'default.png'),
+(345, 'Sarun Veasna', 'សារុន វាសនា', 'Male', '2006-04-02', 267, 'default.png'),
+(346, 'Makara Nita', 'មករា នីតា', 'Female', '2006-04-18', 268, 'default.png'),
+(347, 'Somang Piseth', 'សុម៉ាង ពិសិដ្ឋ', 'Male', '2006-05-05', 269, 'default.png'),
+(348, 'Chhay Malis', 'ឆាយ ម៉ាលីស', 'Female', '2006-05-20', 270, 'default.png'),
+(349, 'Rin Bora', 'រិន បូរ៉ា', 'Male', '2006-06-01', 271, 'default.png'),
+(350, 'Khen Socheata', 'ខេង សុជាតា', 'Female', '2006-06-15', 272, 'default.png'),
+(351, 'Seng Vibol', 'សេង វិបុល', 'Male', '2006-07-03', 273, 'default.png'),
+(352, 'Try Linda', 'ត្រៃ លីនដា', 'Female', '2006-07-21', 274, 'default.png'),
+(353, 'Hor Pheakdey', 'ហោ ភក្តី', 'Male', '2006-08-04', 275, 'default.png'),
+(354, 'Phok Bopha', 'ផុក បុប្ផា', 'Female', '2006-08-19', 276, 'default.png'),
+(355, 'Chum Ratanak', 'ជុំ រតនៈ', 'Male', '2006-09-01', 277, 'default.png'),
+(356, 'Leang Davin', 'លាង ដាវីន', 'Female', '2006-09-16', 278, 'default.png'),
+(357, 'Touch Vuthy', 'ទូច វុទ្ធី', 'Male', '2006-10-02', 279, 'default.png'),
+(358, 'Yim Chanlina', 'យឹម ច័ន្ទលីណា', 'Female', '2006-10-17', 280, 'default.png'),
+(359, 'Chorn Kakada', 'ចន កក្កដា', 'Male', '2006-11-03', 285, 'default.png'),
+(360, 'Samnang Sreyleak', 'សំណាង ស្រីលក្ខណ៍', 'Female', '2006-11-18', 294, 'default.png'),
+(361, 'Nop David', 'នพ ដេវីដ', 'Male', '2005-01-26', 312, 'default.png'),
+(362, 'Thy Sotheary', 'ធី សុធារី', 'Female', '2005-02-13', 313, 'default.png'),
+(363, 'Sun Kimheng', 'ស៊ុន គឹមហេង', 'Male', '2005-03-02', 314, 'default.png'),
+(364, 'Mey Dalin', 'ម៉ី ដាលីន', 'Female', '2005-03-16', 315, 'default.png'),
+(365, 'Heng Longdy', 'ហេង ឡុងឌី', 'Male', '2005-04-03', 316, 'default.png'),
+(366, 'Kanha Sreypov', 'កញ្ញា ស្រីពៅ', 'Female', '2005-04-19', 317, 'default.png'),
+(367, 'Chheang Mony', 'ឆៀង មុន្នី', 'Male', '2005-05-06', 318, 'default.png'),
+(368, 'Eam Sokunthea', 'ឯម សុគន្ធា', 'Female', '2005-05-21', 319, 'default.png'),
+(369, 'Vann Seyha', 'វណ្ណ សីហា', 'Male', '2005-06-02', 320, 'default.png'),
+(370, 'Sok Monyneath', 'សុខ មុនីនាថ', 'Female', '2005-06-16', 321, 'default.png'),
+(371, 'Lim Panharith', 'លីម បញ្ញារិទ្ធ', 'Male', '2005-07-04', 322, 'default.png'),
+(372, 'Heng Kimhour', 'ហេង គឹមហួរ', 'Female', '2005-07-22', 323, 'default.png'),
+(373, 'Keo Vatanak', 'កែវ វឌ្ឍនៈ', 'Male', '2005-08-05', 324, 'default.png'),
+(374, 'Chan Chhaya', 'ចាន់ ឆដា', 'Female', '2005-08-20', 325, 'default.png'),
+(375, 'Kim Sovann', 'គីម សុវណ្ណ', 'Male', '2005-09-02', 326, 'default.png'),
+(376, 'Vong Sokun', 'វង្ស សុគន្ធ', 'Female', '2005-09-17', 327, 'default.png'),
+(377, 'Sun Sokmean', 'ស៊ុន សុខមាន', 'Male', '2005-10-03', 328, 'default.png'),
+(378, 'Ly Thida', 'លី ធីតា', 'Female', '2005-10-18', 329, 'default.png'),
+(379, 'Pich Veasna', 'ពេជ្រ វាសនា', 'Male', '2005-11-04', 334, 'default.png'),
+(380, 'Ouk Chanlina', 'អ៊ុក ច័ន្ទលីណា', 'Female', '2005-11-19', 343, 'default.png'),
+(381, 'Tep Ratanak', 'ទេព រតនៈ', 'Male', '2004-01-27', 375, 'default.png'),
+(382, 'Chea Sreyleak', 'ជា ស្រីលក្ខណ៍', 'Female', '2004-02-12', 376, 'default.png'),
+(383, 'Noun Visoth', 'នួន វិសុទ្ធ', 'Male', '2004-03-03', 377, 'default.png'),
+(384, 'Sarun Sotheary', 'សារុន សុធារី', 'Female', '2004-03-17', 378, 'default.png'),
+(385, 'Makara Kimheng', 'មករា គឹមហេង', 'Male', '2004-04-04', 379, 'default.png'),
+(386, 'Somang Dalin', 'សុម៉ាង ដាលីន', 'Female', '2004-04-20', 380, 'default.png'),
+(387, 'Chhay Longdy', 'ឆាយ ឡុងឌី', 'Male', '2004-05-07', 381, 'default.png'),
+(388, 'Rin Sreypov', 'រិន ស្រីពៅ', 'Female', '2004-05-22', 382, 'default.png'),
+(389, 'Khen Mony', 'ខេង មុន្នី', 'Male', '2004-06-03', 383, 'default.png'),
+(390, 'Seng Sokunthea', 'សេង សុគន្ធា', 'Female', '2004-06-17', 384, 'default.png'),
+(391, 'Try Seyha', 'ត្រៃ សីហា', 'Male', '2004-07-05', 385, 'default.png'),
+(392, 'Hor Monyneath', 'ហោ មុនីនាថ', 'Female', '2004-07-23', 386, 'default.png'),
+(393, 'Phok Panharith', 'ផុក បញ្ញារិទ្ធ', 'Male', '2004-08-06', 387, 'default.png'),
+(394, 'Chum Kimhour', 'ជុំ គឹមហួរ', 'Female', '2004-08-21', 388, 'default.png'),
+(395, 'Leang Vatanak', 'លាង វឌ្ឍនៈ', 'Male', '2004-09-03', 389, 'default.png'),
+(396, 'Touch Chhaya', 'ទូច ឆដា', 'Female', '2004-09-18', 390, 'default.png'),
+(397, 'Yim Sovann', 'យឹម សុវណ្ណ', 'Male', '2004-10-04', 391, 'default.png'),
+(398, 'Chorn Sokun', 'ចន សុគន្ធ', 'Female', '2004-10-19', 392, 'default.png'),
+(399, 'Samnang Veasna', 'សំណាង វាសនា', 'Male', '2004-11-05', 397, 'default.png'),
+(400, 'Nop Thida', 'នพ ធីតា', 'Female', '2004-11-20', 406, 'default.png'),
+(401, 'Thy Ratanak', 'ធី រតនៈ', 'Male', '2003-01-28', 438, 'default.png'),
+(402, 'Sun Chanlina', 'ស៊ុន ច័ន្ទលីណា', 'Female', '2003-02-11', 439, 'default.png'),
+(403, 'Mey Sreyleak', 'ម៉ី ស្រីលក្ខណ៍', 'Male', '2003-03-04', 440, 'default.png'),
+(404, 'Heng Sotheary', 'ហេង សុធារី', 'Female', '2003-03-18', 441, 'default.png'),
+(405, 'Kanha Kimheng', 'កញ្ញា គឹមហេង', 'Male', '2003-04-05', 442, 'default.png'),
+(406, 'Chheang Dalin', 'ឆៀង ដាលីន', 'Female', '2003-04-21', 443, 'default.png'),
+(407, 'Eam Longdy', 'ឯម ឡុងឌី', 'Male', '2003-05-08', 444, 'default.png'),
+(408, 'Vann Sreypov', 'វรรณ ស្រីពៅ', 'Female', '2003-05-23', 445, 'default.png'),
+(409, 'Sok Mony', 'សុខ មុន្នី', 'Male', '2003-06-04', 446, 'default.png'),
+(410, 'Lim Sokunthea', 'លីម សុគន្ធា', 'Female', '2003-06-18', 447, 'default.png'),
+(411, 'Heng Seyha', 'ហេង សីហា', 'Male', '2003-07-06', 448, 'default.png'),
+(412, 'Keo Monyneath', 'កែវ មុនីនាថ', 'Female', '2003-07-24', 449, 'default.png'),
+(413, 'Chan Panharith', 'ចាន់ បញ្ញារិទ្ធ', 'Male', '2003-08-07', 450, 'default.png'),
+(414, 'Kim Kimhour', 'គីម គឹមហួរ', 'Female', '2003-08-22', 451, 'default.png'),
+(415, 'Vong Vatanak', 'វង្ស វឌ្ឍនៈ', 'Male', '2003-09-04', 452, 'default.png'),
+(416, 'Sun Chhaya', 'ស៊ុន ឆដា', 'Female', '2003-09-19', 453, 'default.png'),
+(417, 'Ly Sovann', 'លី សុវណ្ណ', 'Male', '2003-10-05', 454, 'default.png'),
+(418, 'Pich Sokun', 'ពេជ្រ សុគន្ធ', 'Female', '2003-10-20', 455, 'default.png'),
+(419, 'Ouk Veasna', 'អ៊ុក វាសនា', 'Male', '2003-11-06', 460, 'default.png'),
+(420, 'Tep Thida', 'ទេព ធីតា', 'Female', '2003-11-21', 469, 'default.png'),
+(421, 'Pich Dara', 'ពេជ្រ ដារ៉ា', 'Male', '2006-01-25', 263, 'default.png'),
+(422, 'Tep Sreypov', 'ទេព ស្រីពៅ', 'Female', '2006-02-14', 264, 'default.png'),
+(423, 'Chea Rithy', 'ជា រិទ្ធី', 'Male', '2006-03-01', 265, 'default.png'),
+(424, 'Noun Kunthea', 'នួន គន្ធា', 'Female', '2006-03-15', 266, 'default.png'),
+(425, 'Sarun Veasna', 'សារុន វាសនា', 'Male', '2006-04-02', 267, 'default.png'),
+(426, 'Makara Nita', 'មករា នីតា', 'Female', '2006-04-18', 268, 'default.png'),
+(427, 'Somang Piseth', 'សុម៉ាង ពិសិដ្ឋ', 'Male', '2006-05-05', 269, 'default.png'),
+(428, 'Chhay Malis', 'ឆាយ ម៉ាលីស', 'Female', '2006-05-20', 270, 'default.png'),
+(429, 'Rin Bora', 'រិន បូរ៉ា', 'Male', '2006-06-01', 271, 'default.png'),
+(430, 'Khen Socheata', 'ខេង សុជាតា', 'Female', '2006-06-15', 272, 'default.png'),
+(431, 'Seng Vibol', 'សេង វិបុល', 'Male', '2006-07-03', 273, 'default.png'),
+(432, 'Try Linda', 'ត្រៃ លីនដា', 'Female', '2006-07-21', 274, 'default.png'),
+(433, 'Hor Pheakdey', 'ហោ ភក្តី', 'Male', '2006-08-04', 275, 'default.png'),
+(434, 'Phok Bopha', 'ផុក បុប្ផា', 'Female', '2006-08-19', 276, 'default.png'),
+(435, 'Chum Ratanak', 'ជុំ រតនៈ', 'Male', '2006-09-01', 277, 'default.png'),
+(436, 'Leang Davin', 'លាង ដាវីន', 'Female', '2006-09-16', 278, 'default.png'),
+(437, 'Touch Vuthy', 'ទូច វុទ្ធី', 'Male', '2006-10-02', 279, 'default.png'),
+(438, 'Yim Chanlina', 'យឹម ច័ន្ទលីណា', 'Female', '2006-10-17', 280, 'default.png'),
+(439, 'Chorn Kakada', 'ចន កក្កដា', 'Male', '2006-11-03', 285, 'default.png'),
+(440, 'Samnang Sreyleak', 'សំណាង ស្រីលក្ខណ៍', 'Female', '2006-11-18', 294, 'default.png'),
+(441, 'Nop David', 'នพ ដេវីដ', 'Male', '2005-01-26', 312, 'default.png'),
+(442, 'Thy Sotheary', 'ធី សុធារី', 'Female', '2005-02-13', 313, 'default.png'),
+(443, 'Sun Kimheng', 'ស៊ុន គឹមហេង', 'Male', '2005-03-02', 314, 'default.png'),
+(444, 'Mey Dalin', 'ម៉ី ដាលីន', 'Female', '2005-03-16', 315, 'default.png'),
+(445, 'Heng Longdy', 'ហេង ឡុងឌី', 'Male', '2005-04-03', 316, 'default.png'),
+(446, 'Kanha Sreypov', 'កញ្ញា ស្រីពៅ', 'Female', '2005-04-19', 317, 'default.png'),
+(447, 'Chheang Mony', 'ឆៀង មុន្នី', 'Male', '2005-05-06', 318, 'default.png'),
+(448, 'Eam Sokunthea', 'ឯម សុគន្ធា', 'Female', '2005-05-21', 319, 'default.png'),
+(449, 'Vann Seyha', 'វรรณ សីហា', 'Male', '2005-06-02', 320, 'default.png'),
+(450, 'Sok Monyneath', 'សុខ មុនីនាថ', 'Female', '2005-06-16', 321, 'default.png'),
+(451, 'Lim Panharith', 'លីម បញ្ញារិទ្ធ', 'Male', '2005-07-04', 322, 'default.png'),
+(452, 'Heng Kimhour', 'ហេង គឹមហួរ', 'Female', '2005-07-22', 323, 'default.png'),
+(453, 'Keo Vatanak', 'កែវ វឌ្ឍនៈ', 'Male', '2005-08-05', 324, 'default.png'),
+(454, 'Chan Chhaya', 'ចាន់ ឆដា', 'Female', '2005-08-20', 325, 'default.png'),
+(455, 'Kim Sovann', 'គីម សុវណ្ណ', 'Male', '2005-09-02', 326, 'default.png'),
+(456, 'Vong Sokun', 'វង្ស សុគន្ធ', 'Female', '2005-09-17', 327, 'default.png'),
+(457, 'Sun Sokmean', 'ស៊ុន សុខមាន', 'Male', '2005-10-03', 328, 'default.png'),
+(458, 'Ly Thida', 'លី ធីតា', 'Female', '2005-10-18', 329, 'default.png'),
+(459, 'Pich Veasna', 'ពេជ្រ វាសនា', 'Male', '2005-11-04', 334, 'default.png'),
+(460, 'Ouk Chanlina', 'អ៊ុក ច័ន្ទលីណា', 'Female', '2005-11-19', 343, 'default.png'),
+(461, 'Tep Ratanak', 'ទេព រតនៈ', 'Male', '2004-01-27', 375, 'default.png'),
+(462, 'Chea Sreyleak', 'ជា ស្រីលក្ខណ៍', 'Female', '2004-02-12', 376, 'default.png'),
+(463, 'Noun Visoth', 'នួន វិសុទ្ធ', 'Male', '2004-03-03', 377, 'default.png'),
+(464, 'Sarun Sotheary', 'សារុន សុធារី', 'Female', '2004-03-17', 378, 'default.png'),
+(465, 'Makara Kimheng', 'មករា គឹមហេង', 'Male', '2004-04-04', 379, 'default.png'),
+(466, 'Somang Dalin', 'សុម៉ាង ដាលីន', 'Female', '2004-04-20', 380, 'default.png'),
+(467, 'Chhay Longdy', 'ឆាយ ឡុងឌី', 'Male', '2004-05-07', 381, 'default.png'),
+(468, 'Rin Sreypov', 'រិន ស្រីពៅ', 'Female', '2004-05-22', 382, 'default.png'),
+(469, 'Khen Mony', 'ខេង មុន្នី', 'Male', '2004-06-03', 383, 'default.png'),
+(470, 'Seng Sokunthea', 'សេង សុគន្ធា', 'Female', '2004-06-17', 384, 'default.png'),
+(471, 'Try Seyha', 'ត្រៃ សីហា', 'Male', '2004-07-05', 385, 'default.png'),
+(472, 'Hor Monyneath', 'ហោ មុនីនាថ', 'Female', '2004-07-23', 386, 'default.png'),
+(473, 'Phok Panharith', 'ផុក បញ្ញារិទ្ធ', 'Male', '2004-08-06', 387, 'default.png'),
+(474, 'Chum Kimhour', 'ជុំ គឹមហួរ', 'Female', '2004-08-21', 388, 'default.png'),
+(475, 'Leang Vatanak', 'លាង វឌ្ឍនៈ', 'Male', '2004-09-03', 389, 'default.png'),
+(476, 'Touch Chhaya', 'ទូច ឆដា', 'Female', '2004-09-18', 390, 'default.png'),
+(477, 'Yim Sovann', 'យឹម សុវណ្ណ', 'Male', '2004-10-04', 391, 'default.png'),
+(478, 'Chorn Sokun', 'ចន សុគន្ធ', 'Female', '2004-10-19', 392, 'default.png'),
+(479, 'Samnang Veasna', 'សំណាង វាសនា', 'Male', '2004-11-05', 397, 'default.png'),
+(480, 'Nop Thida', 'នพ ធីតា', 'Female', '2004-11-20', 406, 'default.png'),
+(481, 'Thy Ratanak', 'ធី រតនៈ', 'Male', '2003-01-28', 438, 'default.png'),
+(482, 'Sun Chanlina', 'ស៊ុន ច័ន្ទលីណា', 'Female', '2003-02-11', 439, 'default.png'),
+(483, 'Mey Sreyleak', 'ម៉ី ស្រីលក្ខណ៍', 'Male', '2003-03-04', 440, 'default.png'),
+(484, 'Heng Sotheary', 'ហេង សុធារី', 'Female', '2003-03-18', 441, 'default.png'),
+(485, 'Kanha Kimheng', 'កញ្ញា គឹមហេង', 'Male', '2003-04-05', 442, 'default.png'),
+(486, 'Chheang Dalin', 'ឆៀង ដាលីន', 'Female', '2003-04-21', 443, 'default.png'),
+(487, 'Eam Longdy', 'ឯម ឡុងឌី', 'Male', '2003-05-08', 444, 'default.png'),
+(488, 'Vann Sreypov', 'វรรณ ស្រីពៅ', 'Female', '2003-05-23', 445, 'default.png'),
+(489, 'Sok Mony', 'សុខ មុន្នី', 'Male', '2003-06-04', 446, 'default.png'),
+(490, 'Lim Sokunthea', 'លីម សុគន្ធា', 'Female', '2003-06-18', 447, 'default.png'),
+(491, 'Heng Seyha', 'ហេង សីហា', 'Male', '2003-07-06', 448, 'default.png'),
+(492, 'Keo Monyneath', 'កែវ មុនីនាថ', 'Female', '2003-07-24', 449, 'default.png'),
+(493, 'Chan Panharith', 'ចាន់ បញ្ញារិទ្ធ', 'Male', '2003-08-07', 450, 'default.png'),
+(494, 'Kim Kimhour', 'គីម គឹមហួរ', 'Female', '2003-08-22', 451, 'default.png'),
+(495, 'Vong Vatanak', 'វង្ស វឌ្ឍនៈ', 'Male', '2003-09-04', 452, 'default.png'),
+(496, 'Sun Chhaya', 'ស៊ុន ឆដា', 'Female', '2003-09-19', 453, 'default.png'),
+(497, 'Ly Sovann', 'លី សុវណ្ណ', 'Male', '2003-10-05', 454, 'default.png'),
+(498, 'Pich Sokun', 'ពេជ្រ សុគន្ធ', 'Female', '2003-10-20', 455, 'default.png'),
+(499, 'Ouk Veasna', 'អ៊ុក វាសនា', 'Male', '2003-11-06', 460, 'default.png'),
+(500, 'Tep Thida', 'ទេព ធីតា', 'Female', '2003-11-21', 469, 'default.png'),
+(501, 'DARA', 'ដារ៉ា', 'Female', '2025-09-19', 1, 'default.png'),
+(502, 'Sok Ratha', 'សុខ រតនា', 'Male', '2025-09-27', 375, 'default.png');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `full_name`, `email`, `username`, `password`, `created_at`) VALUES
+(5, 'Admin PRMG', 'admin.prmg@gmail.com', 'adminprmg', '$2y$10$aF8PJeYITqbso/EQvd0fu.FEUWZYNZjiIJ3PPK2G.DOfLIIrUsPM2', '2025-09-15 07:04:02');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `grades`
+--
+ALTER TABLE `grades`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `sections`
+--
+ALTER TABLE `sections`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `grade_id` (`grade_id`);
+
+--
+-- Indexes for table `students`
+--
+ALTER TABLE `students`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `section_id` (`section_id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `grades`
+--
+ALTER TABLE `grades`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+
+--
+-- AUTO_INCREMENT for table `sections`
+--
+ALTER TABLE `sections`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=504;
+
+--
+-- AUTO_INCREMENT for table `students`
+--
+ALTER TABLE `students`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=503;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `sections`
+--
+ALTER TABLE `sections`
+  ADD CONSTRAINT `sections_ibfk_1` FOREIGN KEY (`grade_id`) REFERENCES `grades` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `students`
+--
+ALTER TABLE `students`
+  ADD CONSTRAINT `students_ibfk_1` FOREIGN KEY (`section_id`) REFERENCES `sections` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

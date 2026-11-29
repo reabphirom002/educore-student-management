@@ -1,0 +1,71 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Kantumruy Pro', sans-serif; /* Or any other Khmer font */
+}
+
+.card-header {
+    background-color: #e9ecef;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.stat-card {
+    border-left: 5px solid;
+}
+.stat-card.students { border-color: #0d6efd; }
+.stat-card.classes { border-color: #198754; }
+
+
+/* Apply the beautiful Kantumruy Pro font to the entire website */
+body {
+    font-family: 'Kantumruy Pro', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.card-header {
+    background-color: #e9ecef;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Make the brand name slightly bolder */
+.navbar-brand {
+    font-weight: 500; /* Medium weight */
+}
+
+.stat-card {
+    border-left: 5px solid;
+}
+.stat-card.students { border-color: #0d6efd; }
+.stat-card.classes { border-color: #198754; }
+
+/* Improve readability for headings */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700; /* Bold weight for better distinction */
+}
+
+
+/* --- Styles for Login/Register Pages --- */
+.bg-image-login {
+    background-image: url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+    background-size: cover;
+    background-position: center;
+}
+.bg-image-register {
+    background-image: url('https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+    background-size: cover;
+    background-position: center;
+}
+.form-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+}
